@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-732-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7322",
+  "ontologySha256": "477a941f4d37833aff7c3cb7a9cd258ae7a4a856864b1fb220deda898e7f00fd",
+  "ontologyMetadataSha256": "95ea801abf9ec47bc6d02c200df6565c531e6f46864e9342e910845a405e84ff",
+  "sdkTreeSha256": "0687e4687a82026fae59b01059eb849c50580ebbf25cc2ec5715a778dd271999",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3c1811f63326c968b123aa0e8b37972db3ea14918b5073ae4138cc70f06735a3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e7993f37b7449a5c641749a32a1a98cdd0a095813a069e0b0be301524d3eba4f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c8a7485fa84cc6f10c18efc7d8c5f29e2ed58fa68b81410897236aff47542388"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToRun.ts",
+      "sha256": "6c394a57aea9a123e5e68dc4e88eb365d1ed5b6aa8246492a11fd9d80222cc74"
+    },
+    {
+      "path": "sdk/ontology/actions/attestShopProvenance.ts",
+      "sha256": "d4c19f197d639a5bf6118e09890fc89883361b64a57eb60e81fd8b5c4c7a1e72"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorHold.ts",
+      "sha256": "7fac0bd2471d418b3efea7cfd19c443b4d6bbc585ecbd591c77d62f6171b6f29"
+    },
+    {
+      "path": "sdk/ontology/actions/schedulePressRun.ts",
+      "sha256": "db946e6c2adc3c646f1ab2f4cc1c0f1eae5a2c180d58dc7f7faa2f6637081476"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerSupplyReorder.ts",
+      "sha256": "82be25645d3d81f5a7a5452f78b46d34031d1cb202ac20558bf56c69e9b35375"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7f31dec9b1efb7b4739253e297f8a8428830ca375075acc9c6ab79d58005a17c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c5af225c8f2be576f5047ba8f49ad4791797d1c42c7879d2ce2c378dd6eaf9bd"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecisionRecord.ts",
+      "sha256": "fc84e677d7ec82a32af95f1307a2c5bbee6f4c07c7dc46c2de1d2717a6f3c7c3"
+    },
+    {
+      "path": "sdk/ontology/objects/PressRunOrder.ts",
+      "sha256": "b9096789702f4f78f8930b7a423bad992b98231cc4d27c567e07549a76fd5e01"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintShopCrewMember.ts",
+      "sha256": "37dd2ebdbb7d300453a99367b9cc8f2911ad1b19cb0388759ffb6ce5962682ca"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopProvenanceRecord.ts",
+      "sha256": "dca6e6a8ce915ca125ec98cc946e97ab8abe2f469eaf0edc7a560f1983e27bb3"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainItem.ts",
+      "sha256": "66225cc8670e2bb3d6d6ff7f943c2dce04a43911bc9dae3487601a8b80c04bc4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

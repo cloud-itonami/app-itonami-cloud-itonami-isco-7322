@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.printshopschedulingisco7322.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7322")
+  (:iri-base "https://itonami.cloud/ns/print-shop-scheduling-isco-7322#")
+
+  (class :print-shop-scheduling-isco-7322/PrintShopCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:print-shop-scheduling-isco-7322/DomainGovernedArtifact])
+    (:primary-key :print-shop-scheduling-isco-7322/entityId)
+    (:required [:print-shop-scheduling-isco-7322/entityId :print-shop-scheduling-isco-7322/shokuninName :print-shop-scheduling-isco-7322/roleClassification :print-shop-scheduling-isco-7322/provenanceVerified :print-shop-scheduling-isco-7322/certificationExpiry :print-shop-scheduling-isco-7322/shiftCapacityHours])
+    (:invariant "Worker provenance and shop provenance must both be verified before any press run can proceed past the :govern stage; violations always resul")
+    (:meaning "Hard invariant enforcement layer that gates all state transitions in the actor pipeline."))
+
+  (class :print-shop-scheduling-isco-7322/PressRunOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:print-shop-scheduling-isco-7322/DomainGovernedArtifact])
+    (:primary-key :print-shop-scheduling-isco-7322/entityId)
+    (:required [:print-shop-scheduling-isco-7322/entityId :print-shop-scheduling-isco-7322/jobTitle :print-shop-scheduling-isco-7322/paperStockGrade :print-shop-scheduling-isco-7322/quantitySheets :print-shop-scheduling-isco-7322/scheduledStartTime :print-shop-scheduling-isco-7322/estimatedCompletion :print-shop-scheduling-isco-7322/qualityTier])
+    (:invariant "Each stage must complete with :ok? true before transitioning; :request-approval is reached only when :escalate? true, and :hold is reached o")
+    (:meaning "Defines the ordered stages of the langgraph state-graph actor: :intake -> :advise -> :govern -> :decide -> :commit."))
+
+  (class :print-shop-scheduling-isco-7322/SupplyChainItem
+    (:extends [:kotoba/Resource])
+    (:implements [:print-shop-scheduling-isco-7322/DomainGovernedArtifact])
+    (:primary-key :print-shop-scheduling-isco-7322/entityId)
+    (:required [:print-shop-scheduling-isco-7322/entityId :print-shop-scheduling-isco-7322/materialName :print-shop-scheduling-isco-7322/currentStockLevel :print-shop-scheduling-isco-7322/reorderThreshold :print-shop-scheduling-isco-7322/supplierReference :print-shop-scheduling-isco-7322/lastRestockDate])
+    (:invariant "A press run cannot transition to :commit unless all consumed SupplyChainItems have currentStockLevel >= quantitySheets * materialRatio.")
+    (:meaning "Ensures that supply chain items are available and sufficient before a press run is committed."))
+
+  (class :print-shop-scheduling-isco-7322/GovernorDecisionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:print-shop-scheduling-isco-7322/DomainGovernedArtifact])
+    (:primary-key :print-shop-scheduling-isco-7322/entityId)
+    (:required [:print-shop-scheduling-isco-7322/entityId :print-shop-scheduling-isco-7322/decisionOutcome :print-shop-scheduling-isco-7322/invariantTriggered :print-shop-scheduling-isco-7322/decisionTimestamp :print-shop-scheduling-isco-7322/humanApprovalRequired :print-shop-scheduling-isco-7322/pipelineStage])
+    (:invariant "The sum of scheduled press run hours for any PrintShopCrewMember must not exceed shiftCapacityHours within a 24-hour window.")
+    (:meaning "Prevents over-assignment of crew members beyond their shift capacity hours."))
+
+  (class :print-shop-scheduling-isco-7322/ShopProvenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:print-shop-scheduling-isco-7322/DomainGovernedArtifact])
+    (:primary-key :print-shop-scheduling-isco-7322/entityId)
+    (:required [:print-shop-scheduling-isco-7322/entityId :print-shop-scheduling-isco-7322/shopIdentifier :print-shop-scheduling-isco-7322/equipmentRegistryHash :print-shop-scheduling-isco-7322/provenanceAttested :print-shop-scheduling-isco-7322/attestationDate :print-shop-scheduling-isco-7322/complianceStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Provenance attestation for a print shop facility, ensuring traceability of equipment and location."))
+
+  (relation :print-shop-scheduling-isco-7322/assignedToPressRun
+    (:from :print-shop-scheduling-isco-7322/PrintShopCrewMember)
+    (:to :print-shop-scheduling-isco-7322/PressRunOrder)
+    (:foreign-key :print-shop-scheduling-isco-7322/entityId))
+
+  (relation :print-shop-scheduling-isco-7322/consumesSupplyItem
+    (:from :print-shop-scheduling-isco-7322/PressRunOrder)
+    (:to :print-shop-scheduling-isco-7322/SupplyChainItem)
+    (:foreign-key :print-shop-scheduling-isco-7322/entityId))
+
+  (relation :print-shop-scheduling-isco-7322/governedByDecision
+    (:from :print-shop-scheduling-isco-7322/PressRunOrder)
+    (:to :print-shop-scheduling-isco-7322/GovernorDecisionRecord)
+    (:foreign-key :print-shop-scheduling-isco-7322/entityId))
+
+  (relation :print-shop-scheduling-isco-7322/operatesAtShop
+    (:from :print-shop-scheduling-isco-7322/PrintShopCrewMember)
+    (:to :print-shop-scheduling-isco-7322/ShopProvenanceRecord)
+    (:foreign-key :print-shop-scheduling-isco-7322/entityId))
+
+  (relation :print-shop-scheduling-isco-7322/verifiedByProvenance
+    (:from :print-shop-scheduling-isco-7322/PressRunOrder)
+    (:to :print-shop-scheduling-isco-7322/ShopProvenanceRecord)
+    (:foreign-key :print-shop-scheduling-isco-7322/entityId))
+
+  (action :print-shop-scheduling-isco-7322/schedule-press-run
+    (:target :print-shop-scheduling-isco-7322/PressRunOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a press run order with scheduling parameters, triggering the governor pipeline for approval."))
+
+  (action :print-shop-scheduling-isco-7322/assign-crew-to-run
+    (:target :print-shop-scheduling-isco-7322/PrintShopCrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a verified crew member to a press run order, enforcing provenance and capacity invariants."))
+
+  (action :print-shop-scheduling-isco-7322/trigger-supply-reorder
+    (:target :print-shop-scheduling-isco-7322/SupplyChainItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a reorder when stock falls below threshold, coordinating with the press run schedule."))
+
+  (action :print-shop-scheduling-isco-7322/record-governor-hold
+    (:target :print-shop-scheduling-isco-7322/GovernorDecisionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a hard hold decision when a non-overridable invariant is violated, blocking further pipeline progression."))
+
+  (action :print-shop-scheduling-isco-7322/attest-shop-provenance
+    (:target :print-shop-scheduling-isco-7322/ShopProvenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records or renews a shop provenance attestation, required before any press run can be scheduled."))
+
+)
