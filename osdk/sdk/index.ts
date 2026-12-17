@@ -1,21 +1,16 @@
-export {
-  assignCrewToRun,
-  attestShopProvenance,
-  recordGovernorHold,
-  schedulePressRun,
-  triggerSupplyReorder,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  GovernorDecisionRecord,
-  PressRunOrder,
-  PrintShopCrewMember,
-  ShopProvenanceRecord,
-  SupplyChainItem,
+  RepositoryAnchor,
+  Isco7322ConceptNode,
+  Isco7322CrosswalkEdge,
+  Isco7322Receipt,
+  Isco7322SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
