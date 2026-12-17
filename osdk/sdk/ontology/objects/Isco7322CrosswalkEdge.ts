@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PressRunOrder } from './PressRunOrder.js';
-import type { ShopProvenanceRecord } from './ShopProvenanceRecord.js';
+import type { Isco7322ConceptNode } from './Isco7322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PrintShopCrewMember {
+export namespace Isco7322CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificationExpiry'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provenanceVerified'
-    | 'roleClassification'
-    | 'shiftCapacityHours'
-    | 'shokuninName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedPressRuns: PressRunOrder.ObjectSet;
-    readonly operatingCrewMembers: ShopProvenanceRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7322ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationExpiry'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationExpiry: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace PrintShopCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PrintShopCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly provenanceVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleClassification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roleClassification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftCapacityHours'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftCapacityHours: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShokuninName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shokuninName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PrintShopCrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PrintShopCrewMember, PrintShopCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7322CrosswalkEdge, Isco7322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintShopCrewMember.Props = keyof PrintShopCrewMember.Props,
-  > = $Osdk.Instance<PrintShopCrewMember, OPTIONS, K>;
+    K extends keyof Isco7322CrosswalkEdge.Props = keyof Isco7322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintShopCrewMember.Props = keyof PrintShopCrewMember.Props,
+    K extends keyof Isco7322CrosswalkEdge.Props = keyof Isco7322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PrintShopCrewMember extends $ObjectTypeDefinition {
+export interface Isco7322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PrintShopCrewMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PrintShopCrewMember.ObjectSet;
-    props: PrintShopCrewMember.Props;
-    linksType: PrintShopCrewMember.Links;
-    strictProps: PrintShopCrewMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PrintShopCrewMember';
-    description: 'A worker assigned to a print shop, with verified provenance and role classification.';
-    displayName: 'Print Shop Crew Member';
+    objectSet: Isco7322CrosswalkEdge.ObjectSet;
+    props: Isco7322CrosswalkEdge.Props;
+    linksType: Isco7322CrosswalkEdge.Links;
+    strictProps: Isco7322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7322 concepts to external registries.';
+    displayName: 'ISCO-7322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface PrintShopCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedPressRuns: $ObjectMetadata.Link<PressRunOrder, true>;
-      operatingCrewMembers: $ObjectMetadata.Link<ShopProvenanceRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationExpiry'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface PrintShopCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PrintShopCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceVerified'
+       *   display name: 'MappingRelation'
        */
-      provenanceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleClassification'
+       *   display name: 'OntologyVerificationState'
        */
-      roleClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftCapacityHours'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftCapacityHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShokuninName'
+       *   display name: 'TargetConceptCode'
        */
-      shokuninName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PrintShopCrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PrintShopCrewMember';
+    rid: 'ri.Isco7322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PrintShopCrewMember = {
+export const Isco7322CrosswalkEdge = {
   type: 'object',
-  apiName: 'PrintShopCrewMember',
+  apiName: 'Isco7322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PrintShopCrewMember',
+    rid: 'ri.Isco7322CrosswalkEdge',
   },
-} satisfies PrintShopCrewMember & { internalDoNotUseMetadata: { rid: string } } as PrintShopCrewMember;
+} satisfies Isco7322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7322CrosswalkEdge;
